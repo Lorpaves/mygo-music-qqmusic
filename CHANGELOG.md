@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.6 — 2026-12-01
+
+- Added Daily Recommendations at the top of the QQ Music home page after login so you can open and play today's tracks directly. (#8)
+- Left the home page working if Daily Recommendations fails, and discarded stale results on account switches or midnight (Beijing time). (#8)
+- Fixed created playlists failing on unplayable tracks without song IDs by skipping them, while keeping pagination error checks intact. (#7)
+
+## 0.3.5 — 2026-11-14
+
+- Fixed recommended playlists showing only "QQ Music: 0" by falling back to paginated fetching on a backup endpoint on legacy business errors.
+- Added support for loading playlists over 100 tracks through the fallback endpoint and accepted string-formatted success codes.
+- Displayed the actual primary and sub-error codes when playlist loading fails.
+- Kept error reporting for missing or duplicate pages, auth failures, and cancellations so incomplete playlists are never returned.
+
 ## 0.3.4 — 2026-11-12
 
 - Continue to the next lower audio quality when a vkey request returns HTTP 500, 502, 503, or 504, with at most one request per quality (#2).
